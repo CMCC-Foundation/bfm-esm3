@@ -237,7 +237,7 @@ end
 end
 
 2d-variable-pel
-    dpo2      : Air-Sea pO2 difference :atm
+    dpo2      : Air-Sea pO2 difference : uatm
 end
 
 #-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
