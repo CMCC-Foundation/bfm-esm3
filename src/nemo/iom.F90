@@ -183,6 +183,7 @@ CONTAINS
          CALL set_grid( "W", glamt, gphit, .FALSE., .FALSE. )
          CALL set_grid( "F", glamf, gphif, .FALSE., .FALSE. )
          CALL set_grid_znl( gphit )
+         CALL set_grid( "bfm", glamt, gphit, .FALSE., .FALSE. )
          !
          IF( ln_cfmeta ) THEN   ! Add additional grid metadata
             CALL iom_set_domain_attr("grid_T", area = real( e1e2t(Nis0:Nie0, Njs0:Nje0), dp))
@@ -2389,6 +2390,7 @@ CONTAINS
             &                         + tmask(Nis0+1:Nie0+1, Njs0:Nje0,:) + tmask(Nis0+1:Nie0+1, Njs0+1:Nje0+1,:)
          CASE('W')   ;   zmask(:,:,2:jpk) = tmask(Nis0:Nie0, Njs0:Nje0,1:jpkm1) + tmask(Nis0:Nie0, Njs0:Nje0,2:jpk)
                          zmask(:,:,1    ) = tmask(Nis0:Nie0, Njs0:Nje0,1)
+         CASE('bfm')   ;   zmask(:,:,:) = tmask(Nis0  :Nie0  , Njs0:Nje0,:)
          END SELECT
          !
          CALL iom_set_domain_attr( "grid_"//cdgrd             , mask=RESHAPE(zmask(:,:,1),(/Ni_0*Nj_0    /)) /= 0. )
