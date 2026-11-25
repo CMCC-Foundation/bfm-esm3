@@ -1,0 +1,112 @@
+    <!-- $id$ -->
+
+    <!--
+
+============================================================================================================
+=                                           output files definition                                        =
+=                                   Define your own files ocean biogeochemistry                            =
+=                                 put the variables according to field_def_top.xml                         =
+============================================================================================================
+    -->
+
+    <file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="1mo" min_digits="4">
+
+      <file_group id="1ts" output_freq="1ts"  output_level="10" enabled=".TRUE."/> <!-- 1 time step files -->
+
+      <file_group id="1h" output_freq="1h"  output_level="10" enabled=".TRUE."/> <!-- 1h files -->
+      <file_group id="2h" output_freq="2h"  output_level="10" enabled=".TRUE."/> <!-- 2h files -->
+      <file_group id="3h" output_freq="3h"  output_level="10" enabled=".TRUE."/> <!-- 3h files -->
+      <file_group id="4h" output_freq="4h"  output_level="10" enabled=".TRUE."/> <!-- 4h files -->
+      <file_group id="6h" output_freq="6h"  output_level="10" enabled=".TRUE."/> <!-- 6h files -->
+
+      <file_group id="1d" output_freq="1d"  output_level="10" enabled=".TRUE.">  <!-- 5d files -->
+
+        <file id="file210" name_suffix="_grid_bfm" description="BFM variables">
+
+          <!-- Surface field -->
+
+          <field field_ref="jsurO3c"  name="fgco2"    long_name="Surface Downward CO2 Flux"                          unit="kg m-2 s-1"  > @jsurO3c * ( -1e-06 / 86400.0) </field>
+          <field field_ref="osP1l"      name="chlos"      long_name="Surface Total Chlorophyll Mass Concentration"  unit="kg m-3" > (@osP1l + @osP2l) * 1e-06 </field>
+          <field field_ref="osO2o"      name="o2os"       long_name="Surface Dissolved Oxygen Concentration"        unit="mol m-3" > @osO2o * 1e-03 </field>
+          <field field_ref="O2o_vmin" name="o2min" long_name="Dissolved Oxygen Concentration minimum over vertical levels"        unit="mol m-3" operation="average" freq_op="1d" > @O2o_vmin * 1e-03 </field> 
+          <field field_ref="osP1c"      name="phydiatos"  long_name="Mole Concentration of Diatoms expressed as Carbon in Surface Sea Water"                     unit="mol m-3" > @osP1c * (1e-03 / $mwC) </field>
+          <field field_ref="osP2c"      name="phymiscos"  long_name="Mole Concentration of Miscellaneous Phytoplanktoni expressed as Carbon in Surface Sea Water"                     unit="mol m-3" > @osP2c * (1e-03 / $mwC) </field>
+          <field field_ref="ruPPYc" name="pp" long_name="Primary Carbon Production by Phytoplankton" unit="mol m-3 s-1" operation="average" freq_op="1d" > (@ruPPYc_e3t / @e3t - @resPPYc_e3t / @e3t) * (1e-03 / $mwC / 86400.0)</field>
+          <field field_ref="R6c_e3t_vsum"  name="intpoc" long_name="Particulate Organic Carbon Content vertically Integrated" unit="kg m-2" operation="average" freq_op="1d" > @R6c_e3t_vsum * 1e-06 </field>
+
+          <!-- At depth level 200m  -->
+
+          <field field_ref="O2o_lev_200"  name="o2200"       long_name="Surface Dissolved Oxygen Concentration at 200m depth"    unit="mol m-3" > @O2o_lev_200 * 1e-03 </field>
+          <field field_ref="pH_lev_200"   name="ph200"  long_name="pH at 200m depth"   unit="1" />
+          <field field_ref="P1c_lev_200"  name="phyc200"  long_name="Mole Concentration of Total Phytoplankton expressed as Carbon in Sea Water at 200m depth"   unit="kg m-3"> (@P1c_lev_200 + @P2c_lev_200) * 1e-06 </field> 
+
+          <!-- Upper ocean 1000m  -->
+
+          <field field_ref="O2o_e3t_1000" name="o2_1000" long_name="Dissolved Oxygen Concentration of Upper 1000m"  unit="mol m-3" operation="average" freq_op="1d" > (@O2o_e3t_1000 / @e3t_1000) * 1e-03 </field>
+          <field field_ref="pH_e3t_1000" name="ph_1000"  long_name="pH of Upper 1000m"   unit="1" operation="average" freq_op="1d" > @pH_e3t_1000 / @e3t_1000  </field>
+          <field field_ref="pCO2_e3t_1000" name="pco2_1000" long_name="Aqueous Partial Pressure of CO2 of Upper 1000m"   unit="Pa" operation="average" freq_op="1d" > (@pCO2_e3t_1000 / @e3t_1000) * 1e-06 * 101325.0  </field>
+
+        </file>
+
+      </file_group>
+
+      <file_group id="1m" output_freq="1mo" output_level="10" enabled=".TRUE."> <!-- real monthly files -->
+
+        <file id="file220" name_suffix="_grid_bfm" description="BFM variables">
+
+          <!-- 2D fields -->
+
+          <field field_ref="jsurO3c"  name="fgco2"    long_name="Surface Downward CO2 Flux"  unit="kg m-2 s-1"  > @jsurO3c * ( -1e-06 / 86400.0) </field>
+          <field field_ref="osP1l"      name="chlos"      long_name="Surface Total Chlorophyll Mass Concentration"  unit="kg m-3" > (@osP1l + @osP2l) * 1e-06 </field>
+          <field field_ref="osP1c"      name="phycos"      long_name="Surface Total Phytoplankton Carbon Mass Concentration"  unit="mol m-3" > (@osP1c + @osP2c) * (1e-03 / $mwC) </field>
+          <field field_ref="osN7f"      name="dfeos"        long_name="Surface Dissolved Iron Concentration"        unit="mol m-3" > @osN7f * 1e-06 </field>
+          <field field_ref="sinkR6n_lev_100"  name="epn100"       long_name="Downward Flux of Particulate Organic Nitrogen at 100m"   unit="mol m-2 s-1" operation="average" freq_op="1mo" > @sinkR6n_lev_100 * (1e-03 / 86400.0) </field>
+          <field field_ref="sinkR6p_lev_100"  name="epp100"       long_name="Downward Flux of Particulate Organic Phosphorus at 100m"   unit="mol m-2 s-1" operation="average" freq_op="1mo" > @sinkR6p_lev_100 * (1e-03 / 86400.0) </field>
+          <field field_ref="dpco2"    />
+          <field field_ref="dpo2"     />
+
+          <!-- 3D fields -->
+
+          <field field_ref="P1l"      name="chl"      long_name="Total Chlorophyll Mass Concentration"  unit="kg m-3" operation="average" freq_op="1mo" > (@P1l_e3t / @e3t + @P2l_e3t / @e3t) * 1e-06 </field>
+          <field field_ref="P1l"      name="chldiat"      long_name="Diatoms Chlorophyll Mass Concentration"  unit="kg m-3" operation="average" freq_op="1mo" > (@P1l_e3t / @e3t) * 1e-06 </field>
+          <field field_ref="P2l"      name="chlmisc"      long_name="Miscellaneous Phytoplankton Chlorophyll Mass Concentration"  unit="kg m-3" operation="average" freq_op="1mo" > (@P2l_e3t / @e3t) * 1e-06 </field>
+          <field field_ref="O5c"      name="calc"       long_name="Calcite Concentration"  unit="mol m-3" operation="average" freq_op="1mo" > (@O5c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="R6c"      name="detoc"      long_name="Detrital Organic Carbon Concentration"  unit="mol m-3" operation="average" freq_op="1mo" > (@R6c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="N7f"      name="dfe"        long_name="Dissolved Iron Concentration"     unit="mol m-3" operation="average" freq_op="1mo" > (@N7f_e3t / @e3t) * 1e-06 </field>
+          <field field_ref="O3c"      name="dissic"     long_name="Dissolved Inorganic Carbon Concentration"   unit="mol m-3" operation="average" freq_op="1mo" > (@O3c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="R1c"      name="dissoc"     long_name="Dissolved Organic Carbon Concentration"     unit="mol m-3" operation="average" freq_op="1mo" > (@R1c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="sinkR6c"  name="expc"       long_name="Downward Flux of Particulate Organic Carbon"        unit="mol m-2 s-1" operation="average" freq_op="1mo" > (@sinkR6c_e3t / @e3t)* (1e-03 / $mwC / 86400.0) </field>
+          <field field_ref="sinkO5c"  name="expcalc"    long_name="Downward Flux of Calcite"                           unit="mol m-2 s-1" operation="average" freq_op="1mo" > (@sinkO5c_e3t /@e3t) * (1e-03 / $mwC / 86400.0) </field>
+          <field field_ref="N4n"      name="nh4"        long_name="Dissolved Ammonium Concentration"                   unit="mol m-3" operation="average" freq_op="1mo" > (@N4n_e3t / @e3t) * 1e-03 </field>
+          <field field_ref="N3n"      name="no3"        long_name="Dissolved Nitrate Concentration"                    unit="mol m-3" operation="average" freq_op="1mo" > (@N3n_e3t / @e3t) * 1e-03 </field>
+          <field field_ref="O2o"      name="o2"         long_name="Dissolved Oxygen Concentration"                     unit="mol m-3" operation="average" freq_op="1mo" > (@O2o_e3t /@e3t) * 1e-03 </field>
+          <field field_ref="pCO2"     name="pco2"     long_name="Aqueous Partial Pressure of CO2"                    unit="Pa"     operation="average" freq_op="1mo" > (@pCO2_e3t / @e3t) * 1e-06 * 101325.0 </field>
+          <field field_ref="pH"       name="ph"       long_name="pH"                                                 unit="1"     operation="average" freq_op="1mo" > @pH_e3t / @e3t  </field>
+          <field field_ref="P1c"      name="phydiat"  long_name="Mole Concentration of Diatoms expressed as Carbon in Sea Water"   unit="mol m-3" operation="average" freq_op="1mo" > (@P1c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="P2c"      name="phymisc"  long_name="Mole Concentration of Miscellaneous Phytoplankton expressed as Carbon in Sea Water" unit="mol m-3" operation="average" freq_op="1mo" > (@P2c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="N1p"      name="po4"        long_name="Total Dissolved Inorganic Phosphorus Concentration" unit="mol m-3" operation="average" freq_op="1mo" > (@N1p_e3t / @e3t) * 1e-03 </field>
+          <field field_ref="ruPPYc" name="pp" long_name="Primary Carbon Production by Phytoplankton" unit="mol m-3 s-1" operation="average" freq_op="1mo" > (@ruPPYc_e3t / @e3t - @resPPYc_e3t / @e3t) * (1e-03 / $mwC / 86400.0)</field>
+          <field field_ref="ruPPYc1" name="ppdiat" long_name="Primary Carbon Production by Diatom" unit="mol m-3 s-1" operation="average" freq_op="1mo" > (@ruPPYc1_e3t / @e3t - @resPPYc1_e3t / @e3t) * (1e-03 / $mwC / 86400.0)</field>
+          <field field_ref="ruPPYc2" name="ppmisc" long_name="Primary Carbon Production by Miscellaneous Phytoplankton" unit="mol m-3 s-1" operation="average" freq_op="1mo" > (@ruPPYc2_e3t / @e3t - @resPPYc2_e3t / @e3t) * (1e-03 / $mwC / 86400.0)</field>
+          <field field_ref="N5s"      name="si"         long_name="Total Dissolved Inorganic Silicon Concentration"    unit="mol m-3" operation="average" freq_op="1mo" > (@N5s_e3t / @e3t) * 1e-03 </field>
+          <field field_ref="O3h"      name="talk"       long_name="Total Alkalinity"                                   unit="mol m-3" operation="average" freq_op="1mo" > (@O3h_e3t / @e3t) * 1e-03 </field>
+          <field field_ref="Z4c"      name="zmeso"      long_name="Mole Concentration of Mesozooplankton expressed as Carbon in Sea Water"             unit="mol m-3" operation="average" freq_op="1mo" > (@Z4c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="Z5c"      name="zmicro"     long_name="Mole Concentration of Microzooplankton expressed as Carbon in Sea Water"            unit="mol m-3" operation="average" freq_op="1mo" > (@Z5c_e3t / @e3t) * (1e-03 / $mwC) </field>
+          <field field_ref="ruZOOc"    name="graz"  long_name="Gross Secondary Production"        unit="mol m-3 s-1" operation="average" freq_op="1mo" > (@ruZOOc_e3t / @e3t) * (1e-03 / $mwC / 86400.0) </field>
+
+        </file>
+
+      </file_group>
+
+      <file_group id="2m" output_freq="2mo" output_level="10" enabled=".TRUE."/> <!-- real 2m files -->
+      <file_group id="3m" output_freq="3mo" output_level="10" enabled=".TRUE."/> <!-- real 3m files -->
+      <file_group id="4m" output_freq="4mo" output_level="10" enabled=".TRUE."/> <!-- real 4m files -->
+      <file_group id="6m" output_freq="6mo" output_level="10" enabled=".TRUE."/> <!-- real 6m files -->
+
+      <file_group id="1y"  output_freq="1y" output_level="10" enabled=".TRUE."/> <!-- real yearly files -->
+      <file_group id="2y"  output_freq="2y" output_level="10" enabled=".TRUE."/> <!-- real 2y files -->
+      <file_group id="5y"  output_freq="5y" output_level="10" enabled=".TRUE."/> <!-- real 5y files -->
+      <file_group id="10y" output_freq="10y" output_level="10" enabled=".TRUE."/> <!-- real 10y files -->
+
+   </file_definition>
+
