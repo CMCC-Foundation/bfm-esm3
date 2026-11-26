@@ -85,6 +85,9 @@ CONTAINS
       chl_a = ZERO
       sink_rates = ZERO
       ph = ZERO
+#ifdef CCSMCOUPLED
+      co2flux_to_atm = ZERO
+#endif
 
       ! Initialization from ICs
       !-------------------------------------------------------
@@ -234,6 +237,10 @@ CONTAINS
                 sink_rates(jpi,jpj,jpk,sink_vars),                   &
 #ifdef INCLUDE_SEAICE
                 tr_i(jpi,jpj,jpk_i,jp_bgc_i) , ctrcnm_i(jp_bgc_i), &
+#endif
+
+#ifdef CCSMCOUPLED
+                co2flux_to_atm(jpi,jpj), &
 #endif
                STAT = trc_ini_my_trc_alloc)
       !

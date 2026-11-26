@@ -33,6 +33,9 @@ MODULE par_my_trc
    REAL(wp), PUBLIC, ALLOCATABLE, SAVE, DIMENSION(:,:,:) :: chl_a
    REAL(wp), PUBLIC, ALLOCATABLE, SAVE, DIMENSION(:,:,:) :: ph
    REAL(wp), PUBLIC, ALLOCATABLE, SAVE, DIMENSION(:,:,:,:) :: sink_rates
+#ifdef CCSMCOUPLED
+   REAL(wp), PUBLIC, ALLOCATABLE, SAVE, DIMENSION(:,:) :: co2flux_to_atm ! co2 flux to pass to coupler for atm
+#endif
 
    !! benthic passive tracers  (input and output)
    !! ------------------------------------------

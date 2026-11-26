@@ -130,7 +130,7 @@ CONTAINS
       USE mem,        ONLY: D2STATE_ICE, D2SOURCE_ICE, NO_D2_BOX_STATES_ICE
 #endif
 #ifdef INCLUDE_PELCO2
-      USE mem,        ONLY: D3DIAGNOS, pppH
+      USE mem,        ONLY: D3DIAGNOS, pppH, CO2airflux
 #endif
       !
       INTEGER, INTENT(in) :: kt         ! ocean time-step index
@@ -202,6 +202,12 @@ CONTAINS
       DO jn = 1 , sink_vars 
          sink_rates(ji, jj, 1:bot,jn) = SINKD3STATE(sink_var_map(jn))%sedi(1:bot)
       ENDDO
+
+#ifdef CCSMCOUPLED
+      ! CO2 flux sent to the atmosphere in coupling
+      !---------------------------------------------
+      co2flux_to_atm(ji, jj) = CO2airflux(1)
+#endif
 
       ! Diagnostics
       !---------------------------------------------
