@@ -127,6 +127,7 @@ CONTAINS
       ! RGB attenuation coefficients
       !-------------------------------------------------------
       zchl = ZERO
+      eps_bgr = ZERO
       DO jl = 1 , iiPhytoPlankton
          IF ( ppPhytoPlankton(jl, iiL) == 0) THEN
             zchl = zchl + tr(:,:,:,ppPhytoPlankton(jl, iiC), Kmm) * p_qlcPPY(jl)
@@ -163,6 +164,9 @@ CONTAINS
       ! weighted broadband diffuse attenuation coefficient
       !-------------------------------------------------------
       zeps = (ze1 * eps_bgr(:,:,:,1) + ze2 * eps_bgr(:,:,:,2) + ze3*eps_bgr(:,:,:,3) ) / (etot + p_small )
+
+      ! bound to avoid 0/0 in PhotoAvailableRadiation
+      zeps = MAX( zeps, MINVAL(xepsRGB(1,:)) )
    
       IF (ln_qsr_bio) THEN
          etot3(:,:,1) = (ONE-p_PAR) * qsr(:,:)
