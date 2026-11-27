@@ -93,6 +93,7 @@
           <field field_ref="Z4c"      name="zmeso"      long_name="Mole Concentration of Mesozooplankton expressed as Carbon in Sea Water"             unit="mol m-3" operation="average" freq_op="1mo" > (@Z4c_e3t / @e3t) * (1e-03 / $mwC) </field>
           <field field_ref="Z5c"      name="zmicro"     long_name="Mole Concentration of Microzooplankton expressed as Carbon in Sea Water"            unit="mol m-3" operation="average" freq_op="1mo" > (@Z5c_e3t / @e3t) * (1e-03 / $mwC) </field>
           <field field_ref="ruZOOc"    name="graz"  long_name="Gross Secondary Production"        unit="mol m-3 s-1" operation="average" freq_op="1mo" > (@ruZOOc_e3t / @e3t) * (1e-03 / $mwC / 86400.0) </field>
+          <field field_ref="xEPS" name="xEPS" operation="average" freq_op="1mo" > @xEPS_e3t / @e3t  </field>
 
         </file>
 
