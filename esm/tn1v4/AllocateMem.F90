@@ -469,69 +469,105 @@ qscBOM=ZERO
   allocate( D3FLUX_FUNC(1:NO_BOXES, 1:NO_D3_BOX_FLUX),stat=status )
   D3FLUX_FUNC = 0
 
-  allocate( D3FLUX_MATRIX(ppZ5c, ppO3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1c, ppR6c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppR3c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppR1c, ppB1c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1c, ppR3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppN4n, ppP2n)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppR6c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppR6c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppR3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppR2c, ppB1c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppR1c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppZ5c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppZ5c)%dir( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppN3n, ppP2n)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP1c, ppR1c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppR1c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppR3c, ppB1c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppR1c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppO3c, ppO5c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppR2c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppO3c, ppP2c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1s, ppR6s)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN1p, ppP1p)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN5s, ppP1s)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppR6c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppO2o, ppO2o)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppO2o, ppO2o)%dir( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppZ4c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppR6s, ppN5s)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN7f, ppP2f)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppR3c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppR3c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN1p, ppP2p)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppO3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppZ4c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppO3c, ppP1c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppO3c, ppP2c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppP1c, ppO3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppR6c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN7f, ppP1f)%p( 1:1 ) )
   allocate( D3FLUX_MATRIX(ppP2c, ppO3c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppR2c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppZ5c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1c, ppZ5c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ5c, ppR1c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppZ5c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP2p, ppR1p)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppR2c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppN3n, ppP1n)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppO3c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppO3c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppO3c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppO3c, ppO5c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP1c, ppR1c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppP1c, ppR2c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1p, ppR1p)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppZ5c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppR6c, ppB1c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppZ4c, ppR2c)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2c, ppZ4c)%p( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppP1p, ppR6p)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppN4n, ppP1n)%p( 1:1 ) )
-  allocate( D3FLUX_MATRIX(ppP2p, ppR6p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP1c, ppR3c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP1c, ppR6c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppR1c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppR2c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppR3c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppR6c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppP1c, ppZ4c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppZ4c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppZ4c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppZ4c, ppZ4c)%p( 1:2 ) )
   allocate( D3FLUX_MATRIX(ppZ4c, ppZ4c)%dir( 1:2 ) )
-  allocate( D3FLUX_MATRIX(ppB1c, ppO3c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppZ4c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP1c, ppZ5c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppP2c, ppZ5c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppZ5c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppZ5c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppZ5c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppZ5c)%dir( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppR1c, ppB1c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppR2c, ppB1c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppR3c, ppB1c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppR6c, ppB1c)%p( 1:2 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppR1c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppR2c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppR3c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppB1c, ppR6c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppR1c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppR2c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppR3c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ4c, ppR6c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppR1c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppR2c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppR3c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppZ5c, ppR6c)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP1p, ppR1p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP1p, ppR6p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP2p, ppR1p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP2p, ppR6p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN3n, ppP1n)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN4n, ppP1n)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN3n, ppP2n)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN4n, ppP2n)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN1p, ppP1p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN1p, ppP2p)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN7f, ppP1f)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN7f, ppP2f)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppN5s, ppP1s)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppP1s, ppR6s)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppR6s, ppN5s)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppO2o, ppO2o)%p( 1:1 ) )
+  allocate( D3FLUX_MATRIX(ppO2o, ppO2o)%dir( 1:1 ) )
 
 
+  ! ruPPYc = P.c  <- O3c
+  D3FLUX_MATRIX(ppO3c, ppP1c)%p(1)=+1
+  D3FLUX_MATRIX(ppO3c, ppP2c)%p(1)=+1
+  
+  ! ruPPYc1 = P1c  <- O3c
+  D3FLUX_MATRIX(ppO3c, ppP1c)%p(2)=+2
+  
+  ! ruPPYc2 = P2c  <- O3c
+  D3FLUX_MATRIX(ppO3c, ppP2c)%p(2)=+3
+  
+  ! resPPYc = P.c -> O3c
+  D3FLUX_MATRIX(ppP1c, ppO3c)%p(1)=+4
+  D3FLUX_MATRIX(ppP2c, ppO3c)%p(1)=+4
+  
+  ! resPPYc1 = P1c -> O3c
+  D3FLUX_MATRIX(ppP1c, ppO3c)%p(2)=+5
+  
+  ! resPPYc2 = P2c -> O3c
+  D3FLUX_MATRIX(ppP2c, ppO3c)%p(2)=+6
+  
+  ! resPBAc = B.c -> O3c
+  D3FLUX_MATRIX(ppB1c, ppO3c)%p(1)=+7
+  
+  ! resZOOc = Z.c -> O3c
+  D3FLUX_MATRIX(ppZ4c, ppO3c)%p(1)=+8
+  D3FLUX_MATRIX(ppZ5c, ppO3c)%p(1)=+8
+  
+  ! resZOOc4 = Z4c -> O3c
+  D3FLUX_MATRIX(ppZ4c, ppO3c)%p(2)=+9
+  
+  ! resZOOc5 = Z5c -> O3c
+  D3FLUX_MATRIX(ppZ5c, ppO3c)%p(2)=+10
+  
+  ! prdO5c = O3c -> O5c
+  D3FLUX_MATRIX(ppO3c, ppO5c)%p(1)=+11
+  
   ! exPPYc = (P.c -> R1c+R2c+R3c+R6c)
   D3FLUX_MATRIX(ppP1c, ppR1c)%p(1)=+12
   D3FLUX_MATRIX(ppP1c, ppR2c)%p(1)=+12
@@ -542,29 +578,41 @@ qscBOM=ZERO
   D3FLUX_MATRIX(ppP2c, ppR3c)%p(1)=+12
   D3FLUX_MATRIX(ppP2c, ppR6c)%p(1)=+12
   
-  ! exPPYp = (P.p -> R1p+R6p)
-  D3FLUX_MATRIX(ppP2p, ppR1p)%p(1)=+24
-  D3FLUX_MATRIX(ppP2p, ppR6p)%p(1)=+24
-  D3FLUX_MATRIX(ppP1p, ppR1p)%p(1)=+24
-  D3FLUX_MATRIX(ppP1p, ppR6p)%p(1)=+24
+  ! exPPYc1 = (P1c -> R1c+R2c+R3c+R6c)
+  D3FLUX_MATRIX(ppP1c, ppR1c)%p(2)=+13
+  D3FLUX_MATRIX(ppP1c, ppR2c)%p(2)=+13
+  D3FLUX_MATRIX(ppP1c, ppR3c)%p(2)=+13
+  D3FLUX_MATRIX(ppP1c, ppR6c)%p(2)=+13
   
-  ! resPPYc = P.c -> O3c
-  D3FLUX_MATRIX(ppP2c, ppO3c)%p(1)=+4
-  D3FLUX_MATRIX(ppP1c, ppO3c)%p(1)=+4
+  ! exPPYc2 = (P2c -> R1c+R2c+R3c+R6c)
+  D3FLUX_MATRIX(ppP2c, ppR1c)%p(2)=+14
+  D3FLUX_MATRIX(ppP2c, ppR2c)%p(2)=+14
+  D3FLUX_MATRIX(ppP2c, ppR3c)%p(2)=+14
+  D3FLUX_MATRIX(ppP2c, ppR6c)%p(2)=+14
+  
+  ! ruZOOc = (Z.c<-P.c+B.c+Z.c)
+  D3FLUX_MATRIX(ppP1c, ppZ4c)%p(1)=+15
+  D3FLUX_MATRIX(ppP2c, ppZ4c)%p(1)=+15
+  D3FLUX_MATRIX(ppB1c, ppZ4c)%p(1)=+15
+  D3FLUX_MATRIX(ppZ4c, ppZ4c)%p(1)=+15
+  D3FLUX_MATRIX(ppZ5c, ppZ4c)%p(1)=+15
+  D3FLUX_MATRIX(ppP1c, ppZ5c)%p(1)=+15
+  D3FLUX_MATRIX(ppP2c, ppZ5c)%p(1)=+15
+  D3FLUX_MATRIX(ppB1c, ppZ5c)%p(1)=+15
+  D3FLUX_MATRIX(ppZ4c, ppZ5c)%p(1)=+15
+  D3FLUX_MATRIX(ppZ5c, ppZ5c)%p(1)=+15
+  D3FLUX_MATRIX(ppZ4c, ppZ4c)%dir(1)=0
+  D3FLUX_MATRIX(ppZ5c, ppZ5c)%dir(1)=0
   
   ! ruPZOOc = Z.c <- P.c
-  D3FLUX_MATRIX(ppP2c, ppZ4c)%p(2)=+16
   D3FLUX_MATRIX(ppP1c, ppZ4c)%p(2)=+16
-  D3FLUX_MATRIX(ppP2c, ppZ5c)%p(2)=+16
+  D3FLUX_MATRIX(ppP2c, ppZ4c)%p(2)=+16
   D3FLUX_MATRIX(ppP1c, ppZ5c)%p(2)=+16
+  D3FLUX_MATRIX(ppP2c, ppZ5c)%p(2)=+16
   
-  ! ruPPYp = P.p <- N1p
-  D3FLUX_MATRIX(ppN1p, ppP1p)%p(1)=+26
-  D3FLUX_MATRIX(ppN1p, ppP2p)%p(1)=+26
-  
-  ! ruPPYc = P.c  <- O3c
-  D3FLUX_MATRIX(ppO3c, ppP1c)%p(1)=+1
-  D3FLUX_MATRIX(ppO3c, ppP2c)%p(1)=+1
+  ! ruBZOOc = Z.c <- B.c
+  D3FLUX_MATRIX(ppB1c, ppZ4c)%p(2)=+17
+  D3FLUX_MATRIX(ppB1c, ppZ5c)%p(2)=+17
   
   ! ruZZOOc = Z.c <- Z.c
   D3FLUX_MATRIX(ppZ4c, ppZ4c)%p(2)=+18
@@ -574,20 +622,17 @@ qscBOM=ZERO
   D3FLUX_MATRIX(ppZ4c, ppZ4c)%dir(2)=0
   D3FLUX_MATRIX(ppZ5c, ppZ5c)%dir(2)=0
   
-  ! resPPYc2 = P2c -> O3c
-  D3FLUX_MATRIX(ppP2c, ppO3c)%p(2)=+6
+  ! ruPBAc = (B.c <- R1c+R2c+R3c+R6c)
+  D3FLUX_MATRIX(ppR1c, ppB1c)%p(1)=+19
+  D3FLUX_MATRIX(ppR2c, ppB1c)%p(1)=+19
+  D3FLUX_MATRIX(ppR3c, ppB1c)%p(1)=+19
+  D3FLUX_MATRIX(ppR6c, ppB1c)%p(1)=+19
   
-  ! resPBAc = B.c -> O3c
-  D3FLUX_MATRIX(ppB1c, ppO3c)%p(1)=+7
+  ! ruR1PBAc = R1c -> B1c
+  D3FLUX_MATRIX(ppR1c, ppB1c)%p(2)=+20
   
-  ! ruPPYn = (P.n <- N3n+N4n)
-  D3FLUX_MATRIX(ppN3n, ppP2n)%p(1)=+25
-  D3FLUX_MATRIX(ppN4n, ppP2n)%p(1)=+25
-  D3FLUX_MATRIX(ppN3n, ppP1n)%p(1)=+25
-  D3FLUX_MATRIX(ppN4n, ppP1n)%p(1)=+25
-  
-  ! prdO5c = O3c -> O5c
-  D3FLUX_MATRIX(ppO3c, ppO5c)%p(1)=+11
+  ! ruR6PBAc = R6c -> B1c
+  D3FLUX_MATRIX(ppR6c, ppB1c)%p(2)=+21
   
   ! exPBAc = (B.c -> R1c+R2c+R3c+R6c)
   D3FLUX_MATRIX(ppB1c, ppR1c)%p(1)=+22
@@ -595,93 +640,48 @@ qscBOM=ZERO
   D3FLUX_MATRIX(ppB1c, ppR3c)%p(1)=+22
   D3FLUX_MATRIX(ppB1c, ppR6c)%p(1)=+22
   
-  ! ruR1PBAc = R1c -> B1c
-  D3FLUX_MATRIX(ppR1c, ppB1c)%p(2)=+20
-  
-  ! ruPPYf = P.f <- N7f
-  D3FLUX_MATRIX(ppN7f, ppP2f)%p(1)=+27
-  D3FLUX_MATRIX(ppN7f, ppP1f)%p(1)=+27
-  
-  ! ruPBAc = (B.c <- R1c+R2c+R3c+R6c)
-  D3FLUX_MATRIX(ppR1c, ppB1c)%p(1)=+19
-  D3FLUX_MATRIX(ppR2c, ppB1c)%p(1)=+19
-  D3FLUX_MATRIX(ppR3c, ppB1c)%p(1)=+19
-  D3FLUX_MATRIX(ppR6c, ppB1c)%p(1)=+19
-  
-  ! ruPPYc1 = P1c  <- O3c
-  D3FLUX_MATRIX(ppO3c, ppP1c)%p(2)=+2
-  
-  ! ruPPYs = P.s <- N5s
-  D3FLUX_MATRIX(ppN5s, ppP1s)%p(1)=+28
-  
-  ! exPPYc1 = (P1c -> R1c+R2c+R3c+R6c)
-  D3FLUX_MATRIX(ppP1c, ppR1c)%p(2)=+13
-  D3FLUX_MATRIX(ppP1c, ppR2c)%p(2)=+13
-  D3FLUX_MATRIX(ppP1c, ppR3c)%p(2)=+13
-  D3FLUX_MATRIX(ppP1c, ppR6c)%p(2)=+13
-  
-  ! exPPYs = (P.s -> R6s)
-  D3FLUX_MATRIX(ppP1s, ppR6s)%p(1)=+29
-  
-  ! resPELo = (O2o->*)
-  D3FLUX_MATRIX(ppO2o, ppO2o)%p(1)=+31
-  D3FLUX_MATRIX(ppO2o, ppO2o)%dir(1)=1
-  
-  ! remR6s = (R6s -> N5s)
-  D3FLUX_MATRIX(ppR6s, ppN5s)%p(1)=+30
-  
-  ! resZOOc4 = Z4c -> O3c
-  D3FLUX_MATRIX(ppZ4c, ppO3c)%p(2)=+9
-  
-  ! ruPPYc2 = P2c  <- O3c
-  D3FLUX_MATRIX(ppO3c, ppP2c)%p(2)=+3
-  
-  ! exPPYc2 = (P2c -> R1c+R2c+R3c+R6c)
-  D3FLUX_MATRIX(ppP2c, ppR1c)%p(2)=+14
-  D3FLUX_MATRIX(ppP2c, ppR2c)%p(2)=+14
-  D3FLUX_MATRIX(ppP2c, ppR3c)%p(2)=+14
-  D3FLUX_MATRIX(ppP2c, ppR6c)%p(2)=+14
-  
-  ! resZOOc = Z.c -> O3c
-  D3FLUX_MATRIX(ppZ5c, ppO3c)%p(1)=+8
-  D3FLUX_MATRIX(ppZ4c, ppO3c)%p(1)=+8
-  
   ! exZOOc = (Z.c -> R1c+R2c+R3c+R6c)
-  D3FLUX_MATRIX(ppZ5c, ppR1c)%p(1)=+23
-  D3FLUX_MATRIX(ppZ5c, ppR2c)%p(1)=+23
-  D3FLUX_MATRIX(ppZ5c, ppR3c)%p(1)=+23
-  D3FLUX_MATRIX(ppZ5c, ppR6c)%p(1)=+23
   D3FLUX_MATRIX(ppZ4c, ppR1c)%p(1)=+23
   D3FLUX_MATRIX(ppZ4c, ppR2c)%p(1)=+23
   D3FLUX_MATRIX(ppZ4c, ppR3c)%p(1)=+23
   D3FLUX_MATRIX(ppZ4c, ppR6c)%p(1)=+23
+  D3FLUX_MATRIX(ppZ5c, ppR1c)%p(1)=+23
+  D3FLUX_MATRIX(ppZ5c, ppR2c)%p(1)=+23
+  D3FLUX_MATRIX(ppZ5c, ppR3c)%p(1)=+23
+  D3FLUX_MATRIX(ppZ5c, ppR6c)%p(1)=+23
   
-  ! resPPYc1 = P1c -> O3c
-  D3FLUX_MATRIX(ppP1c, ppO3c)%p(2)=+5
+  ! exPPYp = (P.p -> R1p+R6p)
+  D3FLUX_MATRIX(ppP1p, ppR1p)%p(1)=+24
+  D3FLUX_MATRIX(ppP1p, ppR6p)%p(1)=+24
+  D3FLUX_MATRIX(ppP2p, ppR1p)%p(1)=+24
+  D3FLUX_MATRIX(ppP2p, ppR6p)%p(1)=+24
   
-  ! ruZOOc = (Z.c<-P.c+B.c+Z.c)
-  D3FLUX_MATRIX(ppP2c, ppZ5c)%p(1)=+15
-  D3FLUX_MATRIX(ppP1c, ppZ5c)%p(1)=+15
-  D3FLUX_MATRIX(ppB1c, ppZ5c)%p(1)=+15
-  D3FLUX_MATRIX(ppZ5c, ppZ5c)%p(1)=+15
-  D3FLUX_MATRIX(ppZ4c, ppZ5c)%p(1)=+15
-  D3FLUX_MATRIX(ppP2c, ppZ4c)%p(1)=+15
-  D3FLUX_MATRIX(ppP1c, ppZ4c)%p(1)=+15
-  D3FLUX_MATRIX(ppB1c, ppZ4c)%p(1)=+15
-  D3FLUX_MATRIX(ppZ5c, ppZ4c)%p(1)=+15
-  D3FLUX_MATRIX(ppZ4c, ppZ4c)%p(1)=+15
-  D3FLUX_MATRIX(ppZ5c, ppZ5c)%dir(1)=0
-  D3FLUX_MATRIX(ppZ4c, ppZ4c)%dir(1)=0
+  ! ruPPYn = (P.n <- N3n+N4n)
+  D3FLUX_MATRIX(ppN3n, ppP1n)%p(1)=+25
+  D3FLUX_MATRIX(ppN4n, ppP1n)%p(1)=+25
+  D3FLUX_MATRIX(ppN3n, ppP2n)%p(1)=+25
+  D3FLUX_MATRIX(ppN4n, ppP2n)%p(1)=+25
   
-  ! resZOOc5 = Z5c -> O3c
-  D3FLUX_MATRIX(ppZ5c, ppO3c)%p(2)=+10
+  ! ruPPYp = P.p <- N1p
+  D3FLUX_MATRIX(ppN1p, ppP1p)%p(1)=+26
+  D3FLUX_MATRIX(ppN1p, ppP2p)%p(1)=+26
   
-  ! ruR6PBAc = R6c -> B1c
-  D3FLUX_MATRIX(ppR6c, ppB1c)%p(2)=+21
+  ! ruPPYf = P.f <- N7f
+  D3FLUX_MATRIX(ppN7f, ppP1f)%p(1)=+27
+  D3FLUX_MATRIX(ppN7f, ppP2f)%p(1)=+27
   
-  ! ruBZOOc = Z.c <- B.c
-  D3FLUX_MATRIX(ppB1c, ppZ4c)%p(2)=+17
-  D3FLUX_MATRIX(ppB1c, ppZ5c)%p(2)=+17
+  ! ruPPYs = P.s <- N5s
+  D3FLUX_MATRIX(ppN5s, ppP1s)%p(1)=+28
+  
+  ! exPPYs = (P.s -> R6s)
+  D3FLUX_MATRIX(ppP1s, ppR6s)%p(1)=+29
+  
+  ! remR6s = (R6s -> N5s)
+  D3FLUX_MATRIX(ppR6s, ppN5s)%p(1)=+30
+  
+  ! resPELo = (O2o->*)
+  D3FLUX_MATRIX(ppO2o, ppO2o)%p(1)=+31
+  D3FLUX_MATRIX(ppO2o, ppO2o)%dir(1)=1
   
 
 
