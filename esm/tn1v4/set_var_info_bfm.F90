@@ -525,7 +525,7 @@ subroutine set_var_info_bfm
    var_units(161)="uatm"
    var_names(162)="dpo2"
    var_long(162)="Air-Sea pO2 difference"
-   var_units(162)="atm"
+   var_units(162)="uatm"
    var_names(163)="totsysc"
    var_long(163)="total mass"
    var_units(163)="g C"

@@ -506,7 +506,7 @@
 !   EPCO2air                             Atmospheric CO2 Partial Pressure            uatm
 ! CO2airflux                                             Sea-air CO2 Flux       mmol/m2/d
 !      dpco2                                      Air-Sea pCO2 difference            uatm
-!       dpo2                                       Air-Sea pO2 difference             atm
+!       dpo2                                       Air-Sea pO2 difference            uatm
 !    totsysc                                                   total mass             g C
 !    totsysn                                                   total mass             g N
 !    totsysp                                                   total mass             g P

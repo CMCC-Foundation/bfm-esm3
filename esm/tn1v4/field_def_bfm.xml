@@ -424,7 +424,7 @@
       <field id="EPCO2air"      long_name="Atmospheric CO2 Partial Pressure"    	unit="uatm"/>
       <field id="CO2airflux"      long_name="Sea-air CO2 Flux"    	unit="mmol/m2/d"/>
       <field id="dpco2"      long_name="Air-Sea pCO2 difference"    	unit="uatm"/>
-      <field id="dpo2"      long_name="Air-Sea pO2 difference"    	unit="atm"/>
+      <field id="dpo2"      long_name="Air-Sea pO2 difference"    	unit="uatm"/>
       <field id="totsysc"      long_name="total mass"    	unit="g C"/>
       <field id="totsysn"      long_name="total mass"    	unit="g N"/>
       <field id="totsysp"      long_name="total mass"    	unit="g P"/>
