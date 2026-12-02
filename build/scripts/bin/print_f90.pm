@@ -564,6 +564,8 @@ sub func_FLUX_FILL  {
         my %d3flux_func_dir         = ();
         my %d3flux_matrix_index     = ();
         my %d3flux_matrix_index_dir = ();
+        my @matrix_key_order        = ();  # (origin,dest) keys in order of first appearance in the layout
+        my @func_order              = ();  # flux names in layout order
         my $flxindex                = 0;
 
         #get the fluxes which contain origin-dest
@@ -576,6 +578,7 @@ sub func_FLUX_FILL  {
 
                 my $function = $param->getFunction();
                 my $sigla = $param->getSigla();
+                push( @func_order, $name );
                 for my $indexC ( 0 .. $#{$$function{compo1}} ) {
                     my $sign1  = $$function{sign2}[$indexC];
                     my $dir    = $$function{dir}[$indexC];
@@ -587,14 +590,16 @@ sub func_FLUX_FILL  {
                         if ( exists $d3flux_matrix_index{"pp$compo1, pp$compo2"} ){ 
                             $d3flux_matrix_index{"pp$compo1, pp$compo2"}++ } 
                         else{ 
-                            $d3flux_matrix_index{"pp$compo1, pp$compo2"} = 1  
+                            $d3flux_matrix_index{"pp$compo1, pp$compo2"} = 1;
+                            push( @matrix_key_order, "pp$compo1, pp$compo2" );
                         }
                         push( @{$d3flux_func{$name}}, "D${dim}FLUX_MATRIX${SUBTYPE}(pp$compo1, pp$compo2)%p(" . $d3flux_matrix_index{"pp$compo1, pp$compo2"} . ")=${sign1}${flxindex}\n " );
                     }else{ # B-> A
                         if ( exists $d3flux_matrix_index{"pp$compo2, pp$compo1"} ){ 
                             $d3flux_matrix_index{"pp$compo2, pp$compo1"}++ } 
                         else{ 
-                            $d3flux_matrix_index{"pp$compo2, pp$compo1"} = 1
+                            $d3flux_matrix_index{"pp$compo2, pp$compo1"} = 1;
+                            push( @matrix_key_order, "pp$compo2, pp$compo1" );
                         };
                         push( @{$d3flux_func{$name}}, "D${dim}FLUX_MATRIX${SUBTYPE}(pp$compo2, pp$compo1)%p(" . $d3flux_matrix_index{"pp$compo2, pp$compo1"} . ")=${sign1}${flxindex}\n " );
                     }
@@ -617,7 +622,8 @@ sub func_FLUX_FILL  {
         #print Dumper(\%d3flux_func) , "\n"; 
 
         # allocate
-        foreach my $key ( keys %d3flux_matrix_index ){
+        foreach my $key ( @matrix_key_order ){
+
             $line .= "  allocate( D${dim}FLUX_MATRIX${SUBTYPE}($key)%p( 1:$d3flux_matrix_index{$key} ) )\n";
             if( exists $d3flux_matrix_index_dir{$key} ){
                 $line .= "  allocate( D${dim}FLUX_MATRIX${SUBTYPE}($key)%dir( 1:$d3flux_matrix_index_dir{$key} ) )\n";
@@ -626,8 +632,8 @@ sub func_FLUX_FILL  {
 
         $line .= "\n\n";
 
-        #fill by the order of the functions
-        foreach my $key ( keys %d3flux_func ){
+        #fill by the order of the functions (= order of the fluxes in the layout)
+        foreach my $key ( grep { exists $d3flux_func{$_} } @func_order ){
             $line .= "  ! $key = " . ${$$LST_PARAM{$key}->getFunction()}{xpr} . "\n";
             $line .= "  @{$d3flux_func{$key}} ";
             if( exists $d3flux_func_dir{$key} ){

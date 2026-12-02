@@ -155,7 +155,7 @@ sub insert_term{
         if( $element =~ /(.)\.(.)/ ){ 
             my $first = $1;
             my $compo = $2;
-            foreach my $param ( values(%$$lst_param) ) {
+            foreach my $param ( sort { $a->getIndex() <=> $b->getIndex() } values(%$$lst_param) ) {
                 if( $param->getSigla() =~ /^${first}.$/ ){
                     foreach my $compoPar ( keys(%{$param->getComponents()}) ){
                         if( $compoPar eq $compo ){ 
@@ -190,7 +190,7 @@ sub insert_term{
         if( $element =~ /(.)\.(.)/ ){ 
             my $first = $1;
             my $compo = $2;
-            foreach my $param ( values(%$$lst_param) ) {
+            foreach my $param ( sort { $a->getIndex() <=> $b->getIndex() } values(%$$lst_param) ) {
                 if( $param->getSigla() =~ /^${first}.$/ ){
                     foreach my $compoPar ( keys(%{$param->getComponents()} ) ){
                         if( $compoPar eq $compo ){ 
