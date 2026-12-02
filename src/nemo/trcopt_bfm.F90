@@ -120,7 +120,7 @@ CONTAINS
       !
       par_rgb = p_PAR / 3._RLEN
       !
-      ! Abiotic extinction factors (not in cpl v3.6)
+      ! Abiotic extinction factors (not considered as partly in Morel formula)
       !-------------------------------------------------------
       !zeps = p_eps0 + p_epsR6 * tr(:,:,:,ppR6c,Kmm)
    
